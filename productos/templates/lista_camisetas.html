@@ -1,0 +1,22 @@
+<!-- productos/templates/lista_camisetas.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catálogo de Camisetas</title>
+</head>
+<body>
+    <h1>Catálogo de Camisetas</h1>
+    <ul>
+        {% for camiseta in camisetas %}
+            <li>
+                <strong>{{ camiseta.nombre }}</strong> - ${{ camiseta.precio }}
+                {% if camiseta.imagen %}
+                    <br><img src="{{ camiseta.imagen.url }}" alt="{{ camiseta.nombre }}" width="150">
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No hay camisetas disponibles.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
